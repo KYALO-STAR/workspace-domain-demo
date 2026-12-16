@@ -1,0 +1,30 @@
+{
+    "name": "workspace-domain-demo",
+    "version": "1.0.0",
+    "private": true,
+    "description": "SiteForge public portfolio edition: self-serve workspace subdomains with DNS preflight and automatic verification.",
+    "workspaces": [
+        "packages/*",
+        "apps/*"
+    ],
+    "scripts": {
+        "dev": "concurrently -k -n api,web -c blue,green \"npm:dev:api\" \"npm:dev:web\"",
+        "dev:api": "npm run dev -w @demo/api",
+        "dev:web": "npm run dev -w @demo/web",
+        "start": "npm run start -w @demo/api",
+        "build": "npm run build -w @demo/web",
+        "typecheck": "npm run typecheck -w @demo/domain && npm run typecheck -w @demo/api && npm run typecheck -w @demo/web",
+        "test": "npm run test -w @demo/domain && npm run test -w @demo/api",
+        "check": "npm run typecheck && npm test && npm run build"
+    },
+    "devDependencies": {
+        "@types/node": "^22.10.2",
+        "concurrently": "^9.1.2",
+        "rollup": "npm:@rollup/wasm-node@4.71.1",
+        "tsx": "^4.19.2",
+        "typescript": "^5.7.3"
+    },
+    "engines": {
+        "node": ">=20"
+    }
+}

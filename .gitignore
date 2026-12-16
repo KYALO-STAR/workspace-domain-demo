@@ -1,0 +1,29 @@
+# dependencies
+node_modules/
+
+# builds
+dist/
+**/dist/
+*.tsbuildinfo
+
+# local env
+.env
+.env.*
+*.env
+!.env.example
+
+# test output
+coverage/
+test-results/
+playwright-report/
+playwright/.cache/
+
+# editor / os
+.idea/
+.vscode/
+.DS_Store
+*.swp
+*.log
+
+# local database or scratch
+.data/
